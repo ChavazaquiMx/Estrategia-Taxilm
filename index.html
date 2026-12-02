@@ -1,0 +1,565 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Plan de redes Taxi LM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-occasion: a local taxi brand's campaign book, confident and warm
+   IDEA the plan is a taxi route: each pillar is a stop, the brand's checker "T" pattern is the road marking
+   PICTURE an animated route with the Taxi LM car driving through the five content stops
+   COLOUR white ground, Taxi LM green leading, deep union green, black ink, bright "Pide tu taxi" green accent; Christmas band in night blue, red and gold
+   TYPE Montserrat 900/800 display + Montserrat text
+   LAYOUT laptop: title + figures over full-width route; phone: title, route, pillar chips stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c130e);--ink:light-dark(#101410,#eef4ee);--mute:light-dark(#4a564b,#a9b8aa);
+--g:light-dark(#0a7a24,#0d6b23);--g2:#5e9f4d;--gd:light-dark(#07501a,#0a3d16);--lime:#43c51f;
+--tint:light-dark(#eef6ea,#132018);--line:light-dark(#d7e4d2,#24362a);--card:light-dark(#ffffff,#152019);
+--night:#0f1d3a;--night2:#18294f;--red:#c8102e;--gold:#e7b84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-weight:900;font-size:clamp(34px,5.4vw,60px)}
+h2{font-weight:800;font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
+h3{font-weight:800;font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin-bottom:28px}
+.nowrap{white-space:nowrap}
+/* hero */
+.hero{background:var(--g);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:0}
+.htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.logos{display:flex;gap:12px;margin-bottom:22px}
+.logos span{background:#fff;border-radius:12px;padding:8px 10px;display:flex;align-items:center;height:84px}
+.logos img{height:66px;width:auto}
+.hero .sub{font-size:17px;opacity:.92;margin-top:14px;max-width:48ch}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fig1{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px}
+.fig1 b{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:900;line-height:1}
+.fig1 small{font-size:14px;opacity:.9}
+.route{margin-top:26px;position:relative}
+.route svg{display:block;width:100%;height:auto}
+.road{fill:none;stroke:#1d2320;stroke-width:46;stroke-linecap:round}
+.roadedge{fill:none;stroke:#0b5a1d;stroke-width:62;stroke-linecap:round}
+.dash{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:18 16;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-34}}
+.pin circle.ring{fill:#fff;stroke:#1d2320;stroke-width:5}
+.pin circle.glow{fill:var(--lime);opacity:0;transform-box:fill-box;transform-origin:center;animation:glow 12s infinite}
+.pin text{font:800 22px Montserrat,sans-serif;fill:#fff}
+.pin text.n{fill:#1d2320;font-size:24px;text-anchor:middle}
+@keyframes glow{0%{opacity:.9;transform:scale(1)}10%{opacity:0;transform:scale(2.4)}100%{opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0 30px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.22);border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;font-size:14px}
+.chip i{width:24px;height:24px;border-radius:50%;background:#fff;color:#1d2320;font-style:normal;display:grid;place-items:center;font-size:13px;font-weight:900}
+/* checker divider */
+.checker{height:28px;background:repeating-linear-gradient(90deg,#111 0 28px,#fff 28px 56px);background-size:56px 14px;position:relative;overflow:hidden}
+.checker::after{content:"";position:absolute;inset:14px 0 0;background:repeating-linear-gradient(90deg,#fff 0 28px,#111 28px 56px)}
+.checker{animation:slide 3s linear infinite}
+@keyframes slide{to{background-position:56px 0}}
+/* objetivos */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.obj{border-top:5px solid var(--g);padding-top:14px}
+.obj b{font-size:clamp(28px,3.4vw,40px);font-weight:900;color:var(--g);line-height:1;display:block;margin-bottom:8px}
+.obj p{color:var(--mute);font-size:15px}
+.aud{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.aud span{background:var(--tint);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.aud strong{margin-right:6px}
+/* pilares */
+.tintb{background:var(--tint)}
+.mix{display:flex;height:58px;border-radius:12px;overflow:hidden;margin:6px 0 24px}
+.mix div{display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{flex-basis:0!important;opacity:.3}}
+.pils{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pil{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pil .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;margin-bottom:10px}
+.pil p{font-size:14.5px;color:var(--mute);margin-bottom:8px}
+.pil ul{margin:0;padding-left:18px;font-size:14px}
+.pil li{margin-bottom:4px}
+/* formatos */
+.fmts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.fmt{display:grid;grid-template-rows:auto 1fr;gap:16px}
+.stage{background:var(--g);border-radius:18px;height:330px;display:grid;place-items:center;overflow:hidden;position:relative}
+.stage.dk{background:#141a16}
+.post{width:168px;height:210px;background:#fff;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.25);position:relative;overflow:hidden;color:#111}
+.post .top{height:150px;background:linear-gradient(160deg,#f3f3f3,#dcdcdc);display:grid;place-items:center}
+.post .top .car{width:110px}
+.post .bar{display:flex;gap:10px;padding:8px 10px;font-size:18px}
+.post .heart{color:#e0245e;animation:pop 2.4s infinite;display:inline-block}
+@keyframes pop{0%,60%{transform:scale(1)}70%{transform:scale(1.5)}80%{transform:scale(.9)}90%,100%{transform:scale(1)}}
+.post .foot{position:absolute;left:0;right:0;bottom:0;background:#111;color:#fff;font-size:9px;font-weight:700;padding:5px 8px}
+.post .foot em{background:var(--lime);color:#111;font-style:normal;border-radius:4px;padding:1px 4px;margin-right:4px}
+.big{position:absolute;inset:auto 0 30px 0;text-align:center;font-weight:900;font-size:13px;color:#fff;letter-spacing:.01em}
+.carr{width:200px;height:250px;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.track{display:flex;width:500%;height:100%;animation:carr 10s infinite}
+.track div{width:20%;height:100%;padding:18px;display:flex;flex-direction:column;justify-content:center;font-weight:800;font-size:17px;line-height:1.15;color:#111}
+.track div small{display:block;font-weight:600;font-size:12px;margin-top:8px;color:#444}
+.track .s1{background:var(--g);color:#fff}.track .s1 small{color:#e7f5e2}
+.track .s2{background:#fff}.track .s3{background:#eef6ea}.track .s4{background:#fff}.track .s5{background:#111;color:#fff}.track .s5 small{color:#cfe}
+@keyframes carr{0%,16%{transform:translateX(0)}20%,36%{transform:translateX(-20%)}40%,56%{transform:translateX(-40%)}60%,76%{transform:translateX(-60%)}80%,96%{transform:translateX(-80%)}100%{transform:translateX(0)}}
+.dots{position:absolute;bottom:22px;display:flex;gap:6px;left:50%;transform:translateX(-50%)}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);animation:dot 10s infinite}
+.dots i:nth-child(2){animation-delay:2s}.dots i:nth-child(3){animation-delay:4s}.dots i:nth-child(4){animation-delay:6s}.dots i:nth-child(5){animation-delay:8s}
+@keyframes dot{0%,19%{background:#fff}20%,100%{background:rgba(255,255,255,.45)}}
+.phone{width:156px;height:300px;border-radius:26px;background:#000;padding:8px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.scr{position:relative;width:100%;height:100%;border-radius:19px;overflow:hidden;background:#222}
+.fr{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 12px 26px;color:#fff;font-weight:800;font-size:15px;line-height:1.15;opacity:0;animation:fr 9s infinite}
+.fr small{font-weight:600;font-size:11px;opacity:.85;margin-top:6px}
+.fr.a{background:linear-gradient(180deg,#22314f,#0b0f1c)}.fr.b{background:linear-gradient(180deg,#0a7a24,#053a12);animation-delay:3s}.fr.c{background:linear-gradient(180deg,#e9e3d3,#b9b29f);color:#111;animation-delay:6s}
+@keyframes fr{0%{opacity:0;transform:scale(1.08)}3%,30%{opacity:1;transform:scale(1)}34%,100%{opacity:0}}
+.prog{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:4px;z-index:2}
+.prog i{flex:1;height:3px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+.prog i::after{content:"";display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0);animation:pg 9s linear infinite}
+.prog i:nth-child(2)::after{animation-name:pg2}.prog i:nth-child(3)::after{animation-name:pg3}
+@keyframes pg{0%{transform:scaleX(0)}33%,100%{transform:scaleX(1)}}
+@keyframes pg2{0%,33%{transform:scaleX(0)}66%,100%{transform:scaleX(1)}}
+@keyframes pg3{0%,66%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.side{position:absolute;right:8px;bottom:60px;display:flex;flex-direction:column;gap:10px;z-index:2;font-size:16px}
+.fmt dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 0;font-size:14.5px}
+.fmt dt{font-weight:700}.fmt dd{margin:0;color:var(--mute)}
+/* semana */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{border:1px solid var(--line);border-radius:14px;padding:14px 12px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.day b{font-size:15px}
+.tag{border-radius:8px;padding:6px 8px;font-size:13px;font-weight:700;color:#fff}
+.t-img{background:#2f7d3a}.t-car{background:#111}.t-reel{background:#e0245e}.t-his{background:#6b7a6c}
+.day small{font-size:13px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.hours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.hours div{background:var(--tint);border-radius:14px;padding:16px}
+.hours b{font-size:24px;font-weight:900;display:block;color:var(--g)}
+/* ideas */
+.ideas{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700}
+.pt{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.lst h3{margin-top:4px}
+.lst ul{padding-left:18px;margin:0 0 18px;font-size:15px}
+.lst li{margin-bottom:6px}
+/* embudo */
+.fk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:start}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.fl{color:#fff;font-weight:800;padding:14px 16px;border-radius:10px;text-align:center;font-size:15px;position:relative;overflow:hidden}
+.fl small{display:block;font-weight:600;font-size:13px;opacity:.9}
+.fl::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:shine 4s infinite}
+.fl:nth-child(2)::after{animation-delay:.5s}.fl:nth-child(3)::after{animation-delay:1s}.fl:nth-child(4)::after{animation-delay:1.5s}
+@keyframes shine{to{left:110%}}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.kpi b{display:block;font-size:26px;font-weight:900;color:var(--g);line-height:1.1}
+.kpi span{font-weight:700;font-size:15px}
+.kpi p{font-size:14px;color:var(--mute);margin:4px 0 0}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+/* linea grafica */
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:start}
+.refs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.refs img{width:200px;flex:0 0 auto;border-radius:10px;scroll-snap-align:start;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.rules{margin:0;padding-left:20px}
+.rules li{margin-bottom:8px}
+.sw{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.sw span{width:58px;height:58px;border-radius:12px;display:flex;align-items:flex-end;padding:5px;font-size:10px;font-weight:700;color:#fff;border:1px solid var(--line)}
+/* navidad */
+.xmas{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.xmas .lead{color:#c9d3ea}
+.lights{position:absolute;top:0;left:0;right:0;height:60px;pointer-events:none}
+.lights svg{width:100%;height:60px;display:block}
+.bulb{animation:tw 1.6s infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.xh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;margin-top:20px}
+.xh h2{font-size:clamp(34px,5vw,58px);font-weight:900}
+.xh h2 span{color:var(--gold)}
+.ribbon{display:inline-block;background:var(--red);padding:6px 18px;border-radius:6px;font-weight:800;font-size:20px;margin:6px 0 16px;transform:rotate(-2deg)}
+.count{background:var(--night2);border:1px solid #2c3f6c;border-radius:18px;padding:20px;text-align:center}
+.count b{display:block;font-size:clamp(56px,8vw,88px);font-weight:900;color:var(--gold);line-height:1}
+.count small{font-size:15px;color:#c9d3ea}
+.drive{height:120px;position:relative;margin:28px 0 10px;border-bottom:3px dashed #2c3f6c;overflow:hidden}
+.drive svg.city{position:absolute;inset:0;width:100%;height:100%}
+.xcar{position:absolute;bottom:2px;width:140px;animation:drive 14s linear infinite}
+@keyframes drive{from{left:-160px}to{left:100%}}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.ph{background:var(--night2);border-radius:16px;padding:18px;border-top:5px solid var(--c)}
+.ph .d{font-weight:800;color:var(--c);font-size:14px}
+.ph p{color:#d6ddee;font-size:15px}
+.ph ul{padding-left:18px;margin:0;font-size:14.5px;color:#e6ebf6}
+.ph li{margin-bottom:5px}
+.calw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:34px;align-items:start}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .h{font-size:13px;color:#9fb0d6;text-align:center;font-weight:700;padding-bottom:4px}
+.cal button{aspect-ratio:1;min-height:40px;border-radius:9px;border:1px solid #2c3f6c;background:#132347;color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer;position:relative;padding:0}
+.cal button.ev{background:#1f3566;border-color:#3d5794}
+.cal button.ev::after{content:"";position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--k,var(--gold))}
+.cal button.key{background:var(--red);border-color:var(--red)}
+.cal button.today{outline:2px solid var(--lime);outline-offset:1px}
+.cal button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.cal button:hover{border-color:var(--gold)}
+.cal button:focus-visible{outline:3px solid #fff}
+.cal .m{grid-column:1/-1;font-weight:800;color:var(--gold);margin:10px 0 2px}
+.det{background:#fff;color:#111;border-radius:18px;padding:22px;position:sticky;top:16px}
+.det .dd{font-weight:800;color:var(--red);font-size:14px}
+.det h3{font-size:22px;margin:6px 0 10px}
+.det .f{display:inline-block;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700;color:#fff;margin-bottom:10px}
+.det p{font-size:15px;color:#333}
+.det .cta{font-size:14px;background:#eef6ea;border-radius:10px;padding:10px 12px;color:#0a5a1c;font-weight:600}
+.xgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.xc{background:var(--night2);border-radius:16px;padding:18px}
+.xc h3{color:var(--gold)}
+.xc ul{padding-left:18px;margin:0;font-size:14.5px;color:#e6ebf6}
+.xc li{margin-bottom:6px}
+.xsw span{border-color:#2c3f6c}
+.mixx{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.mixx div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px}
+.mixx i{height:14px;border-radius:7px;background:var(--gold);display:block;animation:grow2 1.6s both}
+@keyframes grow2{from{width:0}}
+.mixx em{font-style:normal;font-weight:800;text-align:right}
+/* pie */
+.foot{background:#111;color:#fff}
+.fw{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+.pide{background:var(--lime);color:#111;font-weight:900;border-radius:8px;padding:6px 14px}
+.tels{display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:800;font-size:19px}
+.stores{display:flex;gap:10px;flex-wrap:wrap}
+.store{border:1px solid #555;border-radius:10px;padding:6px 14px;font-size:12px;line-height:1.2}
+.store b{display:block;font-size:16px}
+.small{font-size:13px;color:#9aa;margin-top:18px}
+@media(max-width:1000px){.pils{grid-template-columns:repeat(2,minmax(0,1fr))}.pils .pil:last-child{grid-column:1/-1}.week{grid-template-columns:repeat(4,minmax(0,1fr))}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.htop,.ideas,.fk,.lg,.xh,.calw{grid-template-columns:minmax(0,1fr)}.fmts,.phases,.xgrid{grid-template-columns:minmax(0,1fr)}.fmt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto}.stage{height:300px}.det{position:static}}
+@media(max-width:600px){.pin text.lbl{display:none}.fmt{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.pils{grid-template-columns:minmax(0,1fr)}.hours,.kpis{grid-template-columns:minmax(0,1fr)}.mix div{font-size:0;padding:0}.logos span{height:70px}.logos img{height:54px}table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:0 0 auto}.stack td:first-child::before{content:none}.hours{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.grid4{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.fr.a{opacity:1}.xcar{left:40%}}
+</style>
+
+<section class="band hero">
+ <div class="wrap">
+  <div class="htop">
+   <div>
+    <div class="logos"><span><img src="img/taxilm.png" alt="Taxi LM"></span><span><img src="img/utvns.png" alt="UTVNS 1944 Ahome, Sin."></span></div>
+    <h1>Plan estratégico de redes sociales</h1>
+    <p class="sub">Taxi LM · Unión de Trabajadores del Volante, Ahome, Sinaloa. Ruta de contenido para imágenes, carruseles y reels, con campaña especial de Navidad.</p>
+   </div>
+   <div class="figs">
+    <div class="fig1"><b>5</b><small>pilares de contenido</small></div>
+    <div class="fig1"><b>6</b><small>piezas por semana + historias diarias</small></div>
+    <div class="fig1"><b>3</b><small>formatos: imagen, carrusel, reel</small></div>
+    <div class="fig1"><b>37</b><small>días de campaña navideña, 1 dic al 6 ene</small></div>
+   </div>
+  </div>
+  <div class="route" aria-hidden="true">
+   <svg viewBox="0 0 1200 420">
+    <path id="rt" class="roadedge" d="M80,300 C210,300 210,130 340,130 S470,300 600,300 S730,130 860,130 S990,300 1120,300"/>
+    <path class="road" d="M80,300 C210,300 210,130 340,130 S470,300 600,300 S730,130 860,130 S990,300 1120,300"/>
+    <path class="dash" d="M80,300 C210,300 210,130 340,130 S470,300 600,300 S730,130 860,130 S990,300 1120,300"/>
+    <g id="pins"></g>
+    <g>
+     <g transform="translate(-34,-18)">
+      <rect x="0" y="0" width="68" height="36" rx="12" fill="#e9e3d3" stroke="#111" stroke-width="2"/>
+      <rect x="42" y="5" width="13" height="26" rx="4" fill="#1b2430"/>
+      <rect x="12" y="6" width="9" height="24" rx="3" fill="#1b2430"/>
+      <rect x="24" y="10" width="15" height="16" rx="3" fill="#0a7a24"/>
+      <text x="31.5" y="22" font-size="9" font-weight="900" fill="#fff" text-anchor="middle" font-family="Montserrat">LM</text>
+      <rect x="57" y="13" width="4" height="4" fill="#111"/><rect x="61" y="17" width="4" height="4" fill="#111"/><rect x="57" y="21" width="4" height="4" fill="#111"/>
+      <circle cx="66" cy="7" r="3" fill="#fff6b0"/><circle cx="66" cy="29" r="3" fill="#fff6b0"/>
+     </g>
+     <animateMotion dur="12s" repeatCount="indefinite" rotate="auto"><mpath href="#rt"/></animateMotion>
+    </g>
+   </svg>
+  </div>
+  <div class="chips" id="chips"></div>
+ </div>
+</section>
+<div class="checker" aria-hidden="true"></div>
+
+<section class="band">
+ <div class="wrap">
+  <h2>A dónde queremos llegar</h2>
+  <p class="lead">Que en Los Mochis y Ahome pedir un taxi sea pensar en Taxi LM: la app en el celular, el número a la mano y la confianza de una unión con historia desde 1944.</p>
+  <div class="grid4">
+   <div class="obj"><b>App</b><h3>Más descargas</h3><p>Cada pieza cierra con Google Play y App Store. Reels tutoriales y beneficios de pedir por app.</p></div>
+   <div class="obj"><b>Viajes</b><h3>Más pedidos directos</h3><p>Llamadas y WhatsApp: el pie fijo con los tres números aparece en todo el contenido de feed.</p></div>
+   <div class="obj"><b>Confianza</b><h3>Taxi seguro y limpio</h3><p>Choferes identificados, unidades BYD limpias, servicio 24/7, sin cargos adicionales.</p></div>
+   <div class="obj"><b>Orgullo</b><h3>Marca de la ciudad</h3><p>Contenido mochiteco: lugares, fechas y gente local, para ser la marca de taxi que la ciudad comparte.</p></div>
+  </div>
+  <div class="aud"><strong>Para quién:</strong><span>Familias y adultos 25 a 55</span><span>Jóvenes y estudiantes</span><span>Trabajadores con horarios nocturnos</span><span>Paisanos y visitantes</span><span>Comercios que necesitan entregas</span><span>Adultos mayores (vía llamada)</span></div>
+ </div>
+</section>
+
+<section class="band tintb">
+ <div class="wrap">
+  <h2>Cinco pilares, una mezcla de contenido</h2>
+  <p class="lead">Cada publicación pertenece a un pilar. La barra muestra qué parte del mes ocupa cada uno.</p>
+  <div class="mix" id="mix"></div>
+  <div class="pils" id="pils"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Cada formato tiene un trabajo</h2>
+  <p class="lead">Las imágenes informan y venden, los carruseles se guardan y comparten, los reels llevan a la marca a gente nueva.</p>
+  <div class="fmts">
+   <div class="fmt">
+    <div class="stage" aria-hidden="true">
+     <div class="post"><div class="top"><svg class="car" viewBox="0 0 120 60"><path d="M10 42 Q12 24 34 20 L52 10 Q70 6 88 12 L104 24 Q114 28 114 40 L114 46 L10 46Z" fill="#e9e3d3" stroke="#555"/><path d="M50 14 L60 24 L96 24 L86 14Z" fill="#2a333d"/><rect x="62" y="28" width="10" height="12" fill="#111"/><circle cx="30" cy="46" r="9" fill="#222"/><circle cx="92" cy="46" r="9" fill="#222"/></svg></div><div class="bar"><span class="heart">♥</span><span>✎</span><span>↗</span></div><div class="foot"><em>PIDE TU TAXI</em>668 817 1105</div></div>
+     <div class="big">Imagen 1080 × 1350</div>
+    </div>
+    <div><h3>Imagen</h3><p>El anuncio claro: un mensaje, el auto, los logos y el pie con teléfonos.</p>
+     <dl><dt>Medida</dt><dd>1080 × 1350 (4:5)</dd><dt>Frecuencia</dt><dd>2 por semana</dd><dt>Pilares</dt><dd>Pide fácil, servicio, fechas</dd><dt>Regla</dt><dd>Máximo 12 palabras en el titular</dd></dl></div>
+   </div>
+   <div class="fmt">
+    <div class="stage dk" aria-hidden="true">
+     <div class="carr"><div class="track">
+      <div class="s1">5 razones para pedir tu Taxi LM<small>Desliza →</small></div>
+      <div class="s2">1. Llega a tiempo<small>Ubicación en tiempo real desde la app</small></div>
+      <div class="s3">2. Unidades limpias<small>Flota BYD revisada cada día</small></div>
+      <div class="s4">3. Choferes de la Unión<small>Identificados y con historia desde 1944</small></div>
+      <div class="s5">Descarga la app<small>Google Play · App Store</small></div>
+     </div></div>
+     <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div><h3>Carrusel</h3><p>Educa y se guarda: guías, listas, preguntas frecuentes, historia de la Unión.</p>
+     <dl><dt>Medida</dt><dd>5 a 8 láminas de 1080 × 1350</dd><dt>Frecuencia</dt><dd>1 por semana</dd><dt>Portada</dt><dd>Promesa o número: “5 razones…”</dd><dt>Cierre</dt><dd>Última lámina siempre con CTA y teléfonos</dd></dl></div>
+   </div>
+   <div class="fmt">
+    <div class="stage" aria-hidden="true">
+     <div class="phone"><div class="scr">
+      <div class="prog"><i></i><i></i><i></i></div>
+      <div class="fr a">Saliste tarde del trabajo…<small>Gancho en los primeros 2 segundos</small></div>
+      <div class="fr b">Abres Taxi LM y pides en 3 toques<small>Muestra la app real en pantalla</small></div>
+      <div class="fr c">Tu taxi ya está afuera<small>Cierre: descarga la app</small></div>
+      <div class="side"><span>♥</span><span>✎</span><span>↗</span></div>
+     </div></div>
+    </div>
+    <div><h3>Reel</h3><p>Alcance y comunidad: historias cortas, tutoriales, choferes y la ciudad.</p>
+     <dl><dt>Medida</dt><dd>1080 × 1920 (9:16), 15 a 30 s</dd><dt>Frecuencia</dt><dd>3 por semana</dd><dt>Gancho</dt><dd>Texto y acción en los primeros 2 s</dd><dt>Audio</dt><dd>Tendencia o voz local, con subtítulos</dd></dl></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band tintb">
+ <div class="wrap">
+  <h2>La semana tipo: 6 piezas y historias diarias</h2>
+  <p class="lead">Ritmo constante que el equipo puede sostener. En temporada navideña sube a 7 u 8 piezas (ver abajo).</p>
+  <div class="week" id="week"></div>
+  <div class="legend"><span style="--c:#2f7d3a">Imagen</span><span style="--c:#111">Carrusel</span><span style="--c:#e0245e">Reel</span><span style="--c:#6b7a6c">Historias</span></div>
+  <div class="hours">
+   <div><b>7:00 a 9:00</b>Camino al trabajo y la escuela: reels cortos y recordatorios.</div>
+   <div><b>13:00 a 15:00</b>Hora de comida: carruseles e imágenes informativas.</div>
+   <div><b>19:00 a 22:00</b>Mayor uso del día: reels principales y dinámicas.</div>
+  </div>
+  <p class="note">Horarios de referencia general. Se ajustan en enero con las estadísticas reales de la cuenta (Meta Business Suite).</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Banco de ideas listo para producir</h2>
+  <p class="lead">Ideas para el primer trimestre. El color indica el pilar al que pertenecen.</p>
+  <div class="ideas">
+   <div>
+    <h3>Reels</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Idea</th><th>Gancho</th><th>Duración</th></tr></thead><tbody id="reels"></tbody></table></div>
+   </div>
+   <div class="lst">
+    <h3>Carruseles</h3>
+    <ul id="carrs"></ul>
+    <h3>Imágenes</h3>
+    <ul id="imgs"></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band tintb">
+ <div class="wrap fk">
+  <div>
+   <h2>Del scroll al viaje</h2>
+   <p class="lead">Cada formato empuja una etapa del camino del usuario.</p>
+   <div class="funnel">
+    <div class="fl" style="width:100%;background:#e0245e">Descubrir<small>Reels y pauta: alcance local</small></div>
+    <div class="fl" style="width:84%;background:#111">Confiar<small>Carruseles: seguridad, choferes, historia</small></div>
+    <div class="fl" style="width:68%;background:#0a7a24">Pedir<small>Imágenes con CTA: app, llamada, WhatsApp</small></div>
+    <div class="fl" style="width:52%;background:#5e9f4d">Repetir<small>Historias, dinámicas y respuesta rápida</small></div>
+   </div>
+  </div>
+  <div>
+   <h2>Indicadores (KPIs)</h2>
+   <div class="kpis">
+    <div class="kpi"><span>Alcance mensual</span><b>+15% mes a mes</b><p>Cuentas únicas alcanzadas en Ahome y alrededores.</p></div>
+    <div class="kpi"><span>Interacción</span><b>3% a 6%</b><p>Reacciones, comentarios, guardados y compartidos sobre alcance.</p></div>
+    <div class="kpi"><span>Retención en reels</span><b>Más de 40%</b><p>Personas que siguen viendo después de los primeros 3 segundos.</p></div>
+    <div class="kpi"><span>Guardados en carruseles</span><b>Sube cada mes</b><p>La mejor señal de contenido útil.</p></div>
+    <div class="kpi"><span>Descargas de la app</span><b>Medir por campaña</b><p>Enlaces rastreables en bio e historias, y reporte de tiendas.</p></div>
+    <div class="kpi"><span>Pedidos atribuidos</span><b>Llamadas + WhatsApp</b><p>Preguntar en central: “¿Cómo nos conoció?”.</p></div>
+   </div>
+   <p class="note">Las metas son una propuesta inicial con rangos típicos de marcas locales. Se fijan cifras finales con la línea base de diciembre 2026.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap lg">
+  <div>
+   <h2>Línea gráfica que ya funciona</h2>
+   <ul class="rules">
+    <li>Logos <b>Taxi LM + UTVNS</b> lado a lado, arriba, en cada pieza.</li>
+    <li><b>Taxi Seguro</b> solo en contenido del programa de seguridad.</li>
+    <li>Tipografía palo seco tipo Montserrat, titulares en extra negrita.</li>
+    <li>Fondos blancos o verdes; el auto BYD como protagonista.</li>
+    <li>Pie fijo: PIDE TU TAXI · 668 817 1105 · 668 817 1106 · WhatsApp 668 170 0730.</li>
+    <li>CTA final: descarga la app Taxi LM en Google Play y App Store.</li>
+   </ul>
+   <div class="sw"><span style="background:#0a7a24">Verde UTVNS</span><span style="background:#5e9f4d">Verde LM</span><span style="background:#43c51f;color:#111">Pide tu taxi</span><span style="background:#111">Negro</span><span style="background:#fff;color:#111">Blanco</span><span style="background:#e9e3d3;color:#111">Beige BYD</span></div>
+  </div>
+  <div>
+   <div class="refs" tabindex="0" aria-label="Piezas de referencia">
+    <img src="img/ref2.jpg" alt="Pieza: Transporte, entregas y servicio a tu precio"><img src="img/ref3.jpg" alt="Pieza: Tu viaje a tu manera"><img src="img/ref4.jpg" alt="Pieza: Viaja con el mejor transporte"><img src="img/ref5.jpg" alt="Pieza: El mejor transporte al alcance de tu mano"><img src="img/ref1.jpg" alt="Pieza navideña: Esta Navidad muévete seguro con Taxi LM">
+   </div>
+   <p class="note">Piezas actuales de la cuenta, usadas como referencia de estilo.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band xmas" id="navidad">
+ <div class="lights" aria-hidden="true"><svg id="lights" preserveAspectRatio="none" viewBox="0 0 1200 60"></svg></div>
+ <div class="wrap">
+  <div class="xh">
+   <div>
+    <h2>Esta <span>Navidad</span>, muévete seguro</h2>
+    <div class="ribbon">con Taxi LM</div>
+    <p class="lead">Campaña del 1 de diciembre al 6 de enero. Diciembre es el mes de posadas, compras, cenas y paisanos que regresan: más gente sale de noche y no quiere manejar. Taxi LM es la forma segura de ir y volver.</p>
+   </div>
+   <div class="count"><b id="cd">23</b><small id="cdl">días para Nochebuena</small></div>
+  </div>
+  <div class="drive" aria-hidden="true">
+   <svg class="city" id="city" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 120"></svg>
+   <svg class="xcar" viewBox="0 0 140 60"><path d="M8 44 Q10 26 32 22 L54 10 Q74 6 94 12 L114 26 Q130 30 130 42 L130 48 L8 48Z" fill="#f2f2f2"/><path d="M52 14 L64 26 L106 26 L94 14Z" fill="#1b2430"/><rect x="66" y="30" width="12" height="14" fill="#111"/><rect x="68" y="32" width="8" height="5" fill="#0a7a24"/><circle cx="32" cy="48" r="10" fill="#111"/><circle cx="104" cy="48" r="10" fill="#111"/><path d="M130 38 L140 34 L140 44Z" fill="#fff6b0" opacity=".8"/><rect x="60" y="2" width="22" height="8" rx="2" fill="#c8102e"/></svg>
+  </div>
+  <div class="phases" id="phases"></div>
+  <div class="calw">
+   <div>
+    <h3 style="font-size:22px;margin-bottom:12px">Calendario de la campaña</h3>
+    <div class="cal" id="cal"></div>
+    <p class="note" style="color:#9fb0d6">Toca un día para ver la pieza. En rojo, fechas clave.</p>
+   </div>
+   <div class="det" id="det" aria-live="polite"></div>
+  </div>
+  <div class="xgrid">
+   <div class="xc"><h3>Reels de temporada</h3><ul>
+    <li>POV: saliste de la posada y tu Taxi LM ya estaba afuera.</li>
+    <li>Recorrido nocturno por las luces y árboles de la ciudad en Taxi LM.</li>
+    <li>Los choferes de la Unión te desean feliz Navidad, uno por uno.</li>
+    <li>“Bienvenido a casa”: paisanos que llegan al aeropuerto o la central.</li>
+    <li>Regalos que llegan en Taxi LM: el servicio de entregas en acción.</li>
+   </ul></div>
+   <div class="xc"><h3>Dinámica propuesta</h3><ul>
+    <li><b>“Te llevamos a la posada”</b>: comenta a quién llevarías y gana viajes.</li>
+    <li>Mecánica: seguir la cuenta, comentar y compartir en historias.</li>
+    <li>Del 8 al 18 dic, ganadores el 19 dic en vivo.</li>
+    <li>Premios y bases a definir con la Unión antes de publicar.</li>
+   </ul>
+    <h3 style="margin-top:14px">Mensaje responsable</h3><ul><li>“Si tomas, no manejes. Pide tu Taxi LM.” En posadas, Nochebuena y Año Nuevo.</li></ul>
+   </div>
+   <div class="xc"><h3>Ajustes de temporada</h3><ul>
+    <li>Paleta: se suman azul noche, rojo y dorado; el verde y los logos se quedan.</li>
+    <li>Frecuencia: 4 reels, 2 carruseles y 2 imágenes por semana.</li>
+    <li>Historias diarias con cuenta regresiva y encuestas.</li>
+   </ul>
+    <h3 style="margin-top:14px">Reparto sugerido de pauta</h3>
+    <div class="mixx">
+     <div><span>Reels (alcance)</span><i style="width:100%"></i><em>50%</em></div>
+     <div><span>Descargas app</span><i style="width:60%"></i><em>30%</em></div>
+     <div><span>Recordatorio</span><i style="width:40%"></i><em>20%</em></div>
+    </div>
+    <div class="sw xsw"><span style="background:#0f1d3a">Noche</span><span style="background:#c8102e">Rojo</span><span style="background:#e7b84a;color:#111">Dorado</span><span style="background:#0a7a24">Verde</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band foot">
+ <div class="wrap">
+  <div class="fw">
+   <div class="tels"><span class="pide">PIDE TU TAXI</span><span class="nowrap">Tel. 668 817 1105</span><span class="nowrap">Tel. 668 817 1106</span><span class="nowrap">WhatsApp 668 170 0730</span></div>
+   <div class="stores"><div class="store">Disponible en<b>Google Play</b></div><div class="store">Disponible en<b>App Store</b></div></div>
+  </div>
+  <p class="small">Propuesta de BRANDSIGHT para Taxi LM · UTVNS, Ahome, Sinaloa. Diciembre 2026.</p>
+ </div>
+</section>
+
+<script>
+{
+const P=[
+ {n:"Pide fácil",c:"#0a7a24",p:30,d:"Cómo pedir por app, llamada o WhatsApp. El pilar que convierte.",e:["Tutorial de la app en 3 toques","Recordatorio de teléfonos","Beneficios de pedir por app"]},
+ {n:"Seguridad y confianza",c:"#111111",p:20,d:"Por qué subirse a un Taxi LM es seguro.",e:["Choferes identificados","Unidades limpias y revisadas","Taxi Seguro (cuando aplique)"]},
+ {n:"Orgullo mochiteco",c:"#5e9f4d",p:20,d:"La ciudad como escenario y la marca como parte de ella.",e:["Lugares y eventos de Los Mochis","Rutas a Topolobampo y El Maviri","Fechas y tradiciones locales"]},
+ {n:"Nuestra gente",c:"#e0245e",p:15,d:"Los choferes y la Unión, con historia desde 1944.",e:["Un día con el chofer","Historia de la UTVNS","Reconocimientos internos"]},
+ {n:"Servicio y beneficios",c:"#c99a1e",p:15,d:"Todo lo que Taxi LM resuelve además del viaje.",e:["Entregas y mandados","Servicio 24/7, sin cargos extra","Flota BYD eléctrica"]}
+];
+const pins=[[80,300],[340,130],[600,300],[860,130],[1120,300]];
+document.getElementById('pins').innerHTML=pins.map(([x,y],i)=>{const up=y>200;return `<g class="pin"><circle class="glow" cx="${x}" cy="${y}" r="30" style="animation-delay:${i*3}s"/><circle class="ring" cx="${x}" cy="${y}" r="24"/><text class="n" x="${x}" y="${y+8}">${i+1}</text><text class="lbl" x="${x}" y="${up?y+72:y-50}" text-anchor="${i==0?'start':i==4?'end':'middle'}" ${i==0?'dx="-20"':i==4?'dx="20"':''}>${P[i].n}</text></g>`}).join('');
+document.getElementById('chips').innerHTML=P.map((p,i)=>`<span class="chip"><i>${i+1}</i>${p.n} · ${p.p}%</span>`).join('');
+document.getElementById('mix').innerHTML=P.map((p,i)=>`<div style="flex:${p.p} 1 0;background:${p.c};animation-delay:${i*.15}s">${p.p}%</div>`).join('');
+document.getElementById('pils').innerHTML=P.map((p,i)=>`<div class="pil"><div class="dot" style="background:${p.c}">${i+1}</div><h3>${p.n}</h3><p>${p.d}</p><ul>${p.e.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const W=[["Lunes",[["t-img","Imagen · Pide fácil"]],"Arranque de semana: app y teléfonos"],["Martes",[["t-reel","Reel · Nuestra gente"]],"Chofer de la semana"],["Miércoles",[["t-car","Carrusel · Seguridad"]],"Guía o lista útil"],["Jueves",[["t-reel","Reel · Orgullo mochiteco"]],"Ciudad, lugares, eventos"],["Viernes",[["t-img","Imagen · Servicio"]],"Plan de fin de semana"],["Sábado",[["t-reel","Reel · Tendencia"]],"Humor o audio del momento"],["Domingo",[["t-his","Historias"]],"Encuestas y repost de clientes"]];
+document.getElementById('week').innerHTML=W.map(([d,t,s])=>`<div class="day"><b>${d}</b>${t.map(([c,x])=>`<span class="tag ${c}">${x}</span>`).join('')}<small>${s}</small><span class="tag t-his" style="opacity:.75">Historias</span></div>`).join('');
+const R=[[0,"Pide en 3 toques","Pantalla de la app con contador: 3, 2, 1","15 s"],[3,"Un día con el chofer","“Llevo 20 años manejando en Los Mochis…”","30 s"],[2,"Lugares que tienes que conocer","“3 lugares de Los Mochis a menos de 15 min”","20 s"],[1,"Así revisamos tu unidad","Limpieza y revisión en cámara rápida","15 s"],[4,"Silencio eléctrico","Sonido del BYD contra un motor ruidoso","10 s"],[2,"Preguntas en la calle","“¿Cuál es el mejor taquito de Los Mochis?”","30 s"],[4,"Mandados en Taxi LM","Paquete que cruza la ciudad en 20 s","20 s"],[3,"82 años de la Unión","Fotos antiguas a unidades BYD actuales","25 s"]];
+document.getElementById('reels').innerHTML=R.map(([p,a,b,c])=>`<tr><td><span class="pt" style="background:${P[p].c}"></span>${a}</td><td data-l="Gancho">${b}</td><td data-l="Duración" class="nowrap">${c}</td></tr>`).join('');
+const li=(a)=>a.map(([p,t])=>`<li><span class="pt" style="background:${P[p].c}"></span>${t}</li>`).join('');
+document.getElementById('carrs').innerHTML=li([[0,"Cómo pedir tu taxi: app, llamada y WhatsApp"],[1,"5 razones para viajar en Taxi LM"],[3,"La historia de la UTVNS desde 1944"],[2,"Rutas favoritas: centro, Topolobampo, aeropuerto"],[4,"Preguntas frecuentes de la app"]]);
+document.getElementById('imgs').innerHTML=li([[0,"“Estamos a una llamada de distancia”"],[4,"Transporte, entregas y servicio 24/7"],[1,"Viaja seguro: chofer identificado"],[2,"Fechas del calendario local y nacional"]]);
+// navidad
+const PH=[["#e7b84a","1 al 11 dic","Enciende la temporada","Presentar la campaña y la app como aliada de diciembre.",["Lanzamiento “Esta Navidad, muévete seguro”","Tutorial de la app","Inicio de la dinámica"]],["#c8102e","12 al 24 dic","Posadas y compras","El pico de salidas nocturnas: ir y volver seguro.",["Guadalupe y peregrinaciones","Posadas: “regresa en Taxi LM”","Paisanos y entregas de regalos"]],["#43c51f","25 dic al 6 ene","Año Nuevo y Reyes","Celebrar con la ciudad y cerrar con agradecimiento.",["Feliz Navidad de los choferes","Año Nuevo: pide con anticipación","Día de Reyes y resumen del año"]]];
+document.getElementById('phases').innerHTML=PH.map(([c,d,t,p,l])=>`<div class="ph" style="--c:${c}"><div class="d">${d}</div><h3>${t}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const FC={Imagen:"#2f7d3a",Carrusel:"#333",Reel:"#e0245e",Historias:"#6b7a6c"};
+const E={
+"2026-12-1":["Imagen","Lanzamiento: Esta Navidad, muévete seguro","Pieza principal de campaña con el BYD, árbol y palmeras. Fija en el perfil toda la temporada.",1],
+"2026-12-3":["Carrusel","Guía navideña Taxi LM","5 formas de usar Taxi LM en diciembre: posadas, compras, aeropuerto, entregas y regreso a casa."],
+"2026-12-5":["Reel","Recorrido de luces","Vista nocturna desde el taxi por los puntos navideños de la ciudad, con música de temporada."],
+"2026-12-8":["Imagen","Arranca la dinámica","“Te llevamos a la posada”: comenta a quién llevarías. Bases claras en la descripción."],
+"2026-12-10":["Reel","Pide en 3 toques","Tutorial rápido de la app con decoración navideña en pantalla."],
+"2026-12-12":["Imagen","Día de la Virgen de Guadalupe","Mensaje respetuoso: te llevamos a la misa y a la peregrinación.",1],
+"2026-12-14":["Reel","Regalos que llegan","El servicio de entregas llevando un regalo de un lado a otro de la ciudad."],
+"2026-12-16":["Imagen","Comienzan las posadas","“Si vas a la posada, regresa en Taxi LM.” Con teléfonos grandes.",1],
+"2026-12-17":["Carrusel","Checklist para tu posada","Confirma, guarda el número, pide tu taxi de regreso, comparte tu viaje."],
+"2026-12-18":["Reel","POV: saliste de la posada","Tu Taxi LM ya estaba afuera. Humor y cierre con la app."],
+"2026-12-19":["Historias","Ganadores de la dinámica","Anuncio en vivo o en historias, con agradecimiento."],
+"2026-12-20":["Reel","Bienvenido a casa","Paisanos que llegan a Los Mochis: el primer viaje es en Taxi LM."],
+"2026-12-22":["Reel","Feliz Navidad de los choferes","Cada chofer de la Unión desea feliz Navidad frente a su unidad."],
+"2026-12-23":["Carrusel","Pide con anticipación","Recomendaciones para Nochebuena: agenda tu viaje temprano y ten los números a la mano."],
+"2026-12-24":["Imagen","Nochebuena","Saludo de Taxi LM y la UTVNS. “Si tomas, no manejes.”",1],
+"2026-12-25":["Reel","Feliz Navidad","Video corto con la flota iluminada y mensaje de gratitud.",1],
+"2026-12-28":["Imagen","Día de los Inocentes","Broma ligera de marca (ej. “nuevo taxi volador”) con giro hacia la app."],
+"2026-12-30":["Carrusel","Plan de Año Nuevo","Cómo moverte el 31: horarios, teléfonos y app."],
+"2026-12-31":["Imagen","Fin de año","“Recibe el año seguro. Pide tu Taxi LM.” Historias durante la noche.",1],
+"2027-1-1":["Reel","Feliz Año Nuevo","Resumen del año en viajes, choferes y ciudad."],
+"2027-1-6":["Imagen","Día de Reyes","Rosca y cierre de campaña: gracias por viajar con nosotros.",1]};
+const det=document.getElementById('det'),cal=document.getElementById('cal');
+const now=new Date();const tk=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
+let h=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].map(x=>`<div class="h">${x}</div>`).join('');
+[[2026,11,1,31,"Diciembre 2026"],[2027,0,1,6,"Enero 2027"]].forEach(([y,m,a,b,t])=>{h+=`<div class="m">${t}</div>`;const off=(new Date(y,m,1).getDay()+6)%7;for(let i=0;i<off;i++)h+='<div></div>';for(let d=a;d<=b;d++){const k=`${y}-${m+1}-${d}`,e=E[k];h+=`<button type="button" data-k="${k}" class="${e?(e[3]?'key':'ev'):''} ${k==tk?'today':''}" style="${e?'--k:'+FC[e[0]]:''}" aria-pressed="false" aria-label="${d} ${t}">${d}</button>`}});
+cal.innerHTML=h;
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function show(k){const e=E[k],[y,m,d]=k.split('-').map(Number);cal.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));
+ det.innerHTML=e?`<div class="dd">${d} ${MES[m-1]} ${y}</div><h3>${e[1]}</h3><span class="f" style="background:${FC[e[0]]}">${e[0]}</span><p>${e[2]}</p><div class="cta">Cierre: Descarga la app Taxi LM · PIDE TU TAXI 668 817 1105</div>`:`<div class="dd">${d} ${MES[m-1]} ${y}</div><h3>Día de historias</h3><span class="f" style="background:${FC.Historias}">Historias</span><p>Cuenta regresiva, encuestas navideñas y repost de clientes. Sin pieza de feed programada.</p>`}
+cal.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)show(b.dataset.k)});
+show(cal.querySelector(`[data-k="${tk}"]`)?tk:"2026-12-1");
+const nb=new Date(2026,11,24),days=Math.ceil((nb-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+if(days>0){document.getElementById('cd').textContent=days;document.getElementById('cdl').textContent=days==1?'día para Nochebuena':'días para Nochebuena'}else{document.getElementById('cd').textContent='¡Ya!';document.getElementById('cdl').textContent='La temporada está en marcha'}
+// luces
+const cols=["#e7b84a","#c8102e","#43c51f","#ffffff"];let L='<path d="M0,8 '+Array.from({length:13},(_,i)=>`Q${i*100+50},40 ${i*100+100},8`).join(' ')+'" fill="none" stroke="#3a4a6e" stroke-width="2"/>';
+for(let i=0;i<48;i++){const x=i*25+12,t=(x%100)/100,y=8+32*4*t*(1-t)*.98;L+=`<circle class="bulb" cx="${x}" cy="${y+6}" r="5" fill="${cols[i%4]}" style="animation-delay:${(i%5)*.3}s"/>`}
+document.getElementById('lights').innerHTML=L;
+// ciudad
+let s=7,C='';const rnd=()=>(s=s*16807%2147483647)/2147483647;
+for(let x=0;x<1200;x+=60+rnd()*40){const hh=30+rnd()*50,w=40+rnd()*30;C+=`<rect x="${x}" y="${120-hh}" width="${w}" height="${hh}" fill="#16264a"/>`;for(let j=0;j<3;j++)C+=`<rect x="${x+8+j*12}" y="${130-hh}" width="5" height="6" fill="#e7b84a" opacity="${.3+rnd()*.6}"/>`}
+[150,520,880,1120].forEach(x=>{C+=`<path d="M${x},120 Q${x+4},70 ${x+2},40" stroke="#22365f" stroke-width="7" fill="none"/>`;for(let a=0;a<6;a++){const an=a*1.05;C+=`<path d="M${x+2},40 Q${x+2+Math.cos(an)*22},${30+Math.sin(an)*8} ${x+2+Math.cos(an)*38},${46+Math.abs(Math.sin(an))*10}" stroke="#22365f" stroke-width="6" fill="none" stroke-linecap="round"/>`}});
+C+=`<path d="M700,120 L700,52 L712,40 L724,52 L724,120Z" fill="#203461"/><rect x="710" y="26" width="4" height="14" fill="#e7b84a"/><rect x="706" y="30" width="12" height="3" fill="#e7b84a"/>`;
+C+=`<path d="M330,120 L352,50 L374,120Z" fill="#0a5a1c"/>`;for(let i=0;i<12;i++)C+=`<circle class="bulb" cx="${340+rnd()*24}" cy="${62+rnd()*54}" r="2.5" fill="${cols[i%4]}" style="animation-delay:${i*.2}s"/>`;C+=`<circle cx="352" cy="48" r="4" fill="#e7b84a"/>`;
+document.getElementById('city').innerHTML=C;
+}
+</script>
+
+</body></html>
